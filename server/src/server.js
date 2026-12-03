@@ -3,6 +3,8 @@ const http = require('http');
 const mongoose = require('mongoose');
 const app = require('./app');
 const { connectDB } = require('./config/db');
+const express = require("express");
+const path = require("path");
 
 const PORT = process.env.PORT || 5001;
 
@@ -68,4 +70,17 @@ const startServer = async () => {
   }
 };
 
+// Serve React production build
+const clientPath = path.join(__dirname, "../client/dist");
+
+app.use(express.static(clientPath));
+
+// React frontend fallback
+app.get(/.*/, (req, res) => {
+  res.sendFile(path.join(clientPath, "index.html"));
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
 startServer();
