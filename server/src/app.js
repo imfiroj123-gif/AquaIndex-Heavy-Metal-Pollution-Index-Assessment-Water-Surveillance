@@ -33,19 +33,38 @@ const allowedOrigins = [
   'http://127.0.0.1:3000',
 ];
 
+const isSameOrigin = (origin, req) => {
+  try {
+    const originUrl = new URL(origin);
+    const requestHost = req.get('host') || '';
+    const forwardedProtocol = req.get('x-forwarded-proto');
+    const requestProtocol = (forwardedProtocol || req.protocol).split(',')[0].trim();
+
+    return originUrl.host.toLowerCase() === requestHost.toLowerCase()
+      && originUrl.protocol === `${requestProtocol}:`;
+  } catch {
+    return false;
+  }
+};
+
 app.use(
-  cors({
-    origin: function (origin, callback) {
-      // Allow requests with no origin (like mobile apps, curl, or Postman)
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV === 'development') {
-        return callback(null, true);
-      }
+  cors((req, callback) => {
+    const origin = req.get('origin');
+    const isAllowedOrigin = !origin
+      || allowedOrigins.includes(origin)
+      || isSameOrigin(origin, req)
+      || process.env.NODE_ENV === 'development';
+
+    if (!isAllowedOrigin) {
       return callback(new Error('CORS policy: This origin is not authorized by the server.'));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    }
+
+    return callback(null, {
+      origin: origin || false,
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    });
   })
 );
 
