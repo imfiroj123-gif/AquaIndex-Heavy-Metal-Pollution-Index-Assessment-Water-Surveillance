@@ -3,8 +3,6 @@ require('dotenv').config();
 
 const http = require('http');
 const mongoose = require('mongoose');
-const express = require('express');
-const path = require('path');
 
 const app = require('./app');
 const { connectDB } = require('./config/db');
@@ -12,17 +10,6 @@ const { connectDB } = require('./config/db');
 const PORT = process.env.PORT || 5001;
 
 let server;
-
-// Correct path: root/client/dist
-const clientPath = path.join(__dirname, '../../client/dist');
-
-// Serve React production build
-app.use(express.static(clientPath));
-
-// React frontend fallback
-app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(clientPath, 'index.html'));
-});
 
 const startServer = async () => {
   try {

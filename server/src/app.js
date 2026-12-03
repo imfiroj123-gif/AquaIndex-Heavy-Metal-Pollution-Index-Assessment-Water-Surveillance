@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const fs = require('fs');
+const path = require('path');
 const { getDbStatus } = require('./config/db');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
 const { apiLimiter } = require('./middleware/rateLimiter');
@@ -55,6 +57,11 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
+
+const clientBuildPath = path.join(__dirname, '../../client/dist');
+const clientIndexPath = path.join(clientBuildPath, 'index.html');
+
+app.use(express.static(clientBuildPath));
 
 const User = require('./models/User');
 const WaterSample = require('./models/WaterSample');
@@ -454,6 +461,13 @@ app.use('/api/standards', standardRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/audit-logs', auditRoutes);
+
+app.get(/^(?!\/api(?:\/|$)).*/, (req, res, next) => {
+  if (!fs.existsSync(clientIndexPath) || !req.accepts('html')) {
+    return next();
+  }
+  return res.sendFile(clientIndexPath);
+});
 
 // Catch 404 routes and forward to error handler
 app.use(notFound);

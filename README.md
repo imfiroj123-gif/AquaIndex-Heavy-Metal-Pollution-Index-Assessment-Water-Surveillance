@@ -192,6 +192,18 @@ npm run dev
 
 ---
 
+## Render Deployment (Single Full-Stack Service)
+
+Configure the Render web service with:
+
+- **Build Command:** `npm run render:build`
+- **Start Command:** `npm start --prefix server`
+- **Health Check Path:** `/api/health`
+
+Set `NODE_ENV`, `MONGODB_URI`, and `JWT_SECRET` in the Render environment. Leave `VITE_API_URL` unset when serving the frontend and API from the same Render service; production builds use the same-origin `/api` path. The frontend is served at `/`, while API endpoints remain under `/api`.
+
+---
+
 ## 5. MongoDB Atlas Cloud Database Setup Instructions
 
 To connect to cloud-hosted MongoDB Atlas:

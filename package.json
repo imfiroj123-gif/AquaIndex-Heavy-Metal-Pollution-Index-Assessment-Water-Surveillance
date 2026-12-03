@@ -8,6 +8,7 @@
     "server": "npm run dev --prefix server",
     "client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",
+    "render:build": "npm ci --prefix server && npm ci --prefix client && npm run build --prefix client",
     "start": "npm start --prefix server"
   },
   "keywords": [
