@@ -204,29 +204,21 @@ Set `NODE_ENV`, `MONGODB_URI`, and `JWT_SECRET` in the Render environment. Leave
 
 ---
 
-## Vercel Deployment (Frontend and API)
+## Vercel Deployment (Full Project)
 
-Deploy both parts from this repository as two Vercel projects. The Express API uses Vercel's serverless runtime; MongoDB remains hosted on Atlas.
+Import the repository as one Vercel multi-service project. The root `vercel.json` sends `/api/*` requests to the Express service and all other routes to the Vite client. MongoDB remains hosted on Atlas.
 
-### Backend project
-
-1. Import the repository into Vercel and set **Root Directory** to `server`.
-2. Vercel detects the exported Express app in `server/index.js`. Keep the default install and build settings.
-3. Configure these backend environment variables in Vercel:
+1. On Vercel's import screen, choose **Import multi-service project** and keep the repository root as `./`.
+2. Configure these environment variables in the project:
    - `MONGODB_URI`: the MongoDB Atlas connection string for the existing `aquaindex` database.
    - `JWT_SECRET`: the same secret used by the current backend.
    - `GOOGLE_CLIENT_ID`: required only if Google sign-in is enabled.
    - `OPENAI_API_KEY`: optional; required for the OpenAI chatbot rather than its local fallback.
-4. Deploy and note the backend URL.
+3. Leave `VITE_API_URL` as `/api`, then deploy.
 
-### Frontend project
+The Express service connects to Atlas on demand and reuses the connection while its Vercel instance is warm; it does not start a long-running `npm start` process. The client and API share one origin, and client-side routes such as `/login` and `/dashboard` are rewritten to the Vite client.
 
-1. Import the same repository into a second Vercel project and set **Root Directory** to `client`.
-2. Use **Build Command** `npm run build` and **Output Directory** `dist`.
-3. Set `VITE_API_URL` to the backend URL followed by `/api` (for example, `https://your-api.vercel.app/api`) and configure `VITE_GOOGLE_CLIENT_ID` if Google sign-in is enabled.
-4. Deploy the frontend, then add `CLIENT_URL` to the backend project's Vercel environment variables using the exact frontend production origin (without a path) and redeploy the backend.
-
-The client rewrite configuration supports routes such as `/login` and `/dashboard`. The backend connects to Atlas on demand and reuses the connection while its Vercel instance is warm; no long-running `npm start` process is used by Vercel.
+**Runtime limitation:** `POST /api/predict/metals` starts a Python subprocess and depends on a scikit-learn model. It is not supported by this Node-only Vercel function setup; that feature needs a separately deployed Python inference service. The other Node API routes run on Vercel.
 
 **Runtime limitation:** `POST /api/predict/metals` starts a Python subprocess and depends on a scikit-learn model. It is not supported by this Node-only Vercel function setup. That feature needs a separately deployed Python inference service and frontend routing; it will not automatically fall back to Render. The other Node API routes run on Vercel.
 
