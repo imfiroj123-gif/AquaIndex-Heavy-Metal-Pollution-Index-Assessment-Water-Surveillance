@@ -1,13 +1,14 @@
+
 {
   "name": "heavy-metal-pollution-app",
   "version": "1.0.0",
   "description": "Design and Development of a Web-Based Application for Heavy Metal Pollution Index Assessment and Visualization of Water Quality",
   "scripts": {
-  "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run server\" \"npm run client\"",
-  "server": "nodemon src/server.js",
-  "client": "npm run dev --prefix client",
-  "build": "npm run build --prefix client",
-  "start": "node src/server.js"
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev --prefix server\" \"npm run client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
   },
   "keywords": [
     "heavy-metal-pollution",
