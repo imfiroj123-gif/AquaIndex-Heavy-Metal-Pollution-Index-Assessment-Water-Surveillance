@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "index.js": {
+      "includeFiles": [
+        "data/aquaindex_heavy_metals_synthetic_dataset.csv"
+      ]
+    }
+  }
+}

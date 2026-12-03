@@ -2,7 +2,7 @@
   "name": "heavy-metal-pollution-server",
   "version": "1.0.0",
   "description": "Backend API for Heavy Metal Pollution Index (HPI) and Evaluation Index (HEI) Assessment",
-  "main": "src/server.js",
+  "main": "index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node src/server.js",
