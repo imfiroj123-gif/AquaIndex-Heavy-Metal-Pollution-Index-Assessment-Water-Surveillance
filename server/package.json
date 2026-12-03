@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "admin:bootstrap": "node scripts/bootstrapAdmin.js",
     "model:train": "python scripts/train_water_quality_model.py",
     "seed": "node scripts/seed.js",
     "test": "cross-env NODE_ENV=test jest --runInBand --detectOpenHandles --forceExit"

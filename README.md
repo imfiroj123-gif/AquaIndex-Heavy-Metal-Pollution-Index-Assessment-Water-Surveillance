@@ -237,7 +237,7 @@ To connect to cloud-hosted MongoDB Atlas:
 
 ## 6. Pre-Configured Demo Accounts
 
-For fast inspection of different role permissions, you can use the 1-click autofill buttons on the login page or enter:
+These local demo credentials are created only by `npm run seed`:
 
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
@@ -245,7 +245,7 @@ For fast inspection of different role permissions, you can use the 1-click autof
 | **Analyst** | `analyst@environmental.org` | `Analyst@12345` | Water sample registration, edit/delete own samples, run HPI & HEI calculations |
 | **Viewer** | `viewer@environmental.org` | `Viewer@12345` | Read-only access to samples, charts, map hotspots, and PDF/CSV report exports |
 
-Public registration always creates an analyst account. Administrative roles must be provisioned through the seed process or assigned by an existing administrator.
+**Do not run `npm run seed` against production:** it clears and recreates the application collections. For deployment, run `npm run admin:bootstrap --prefix server` with the production `MONGODB_URI` configured. It creates or resets only `admin@environmental.org` and prints a newly generated temporary password once. Public registration always creates an analyst account.
 
 The separate `/admin` portal is restricted to administrators. Its user directory uses server-side search and pagination (25 records per page by default; API page sizes are capped at 100), while audit and telemetry data load only when their respective views are opened.
 
