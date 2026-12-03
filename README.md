@@ -204,6 +204,19 @@ Set `NODE_ENV`, `MONGODB_URI`, and `JWT_SECRET` in the Render environment. Leave
 
 ---
 
+## Vercel Frontend Deployment
+
+The backend and MongoDB remain on Render; deploy only the React client to Vercel:
+
+1. Import this GitHub repository into Vercel and set **Root Directory** to `client`.
+2. Use the Vite defaults: **Build Command** `npm run build` and **Output Directory** `dist`.
+3. `client/.env.production` points the frontend to the Render API. You can override it with the Vercel environment variable `VITE_API_URL`.
+4. After the first Vercel deployment, set the Render environment variable `CLIENT_URL` to the exact production Vercel origin (for example, `https://your-project.vercel.app`, without a path), then redeploy the Render service so its API accepts the Vercel frontend.
+
+The Vercel rewrite configuration supports client-side routes such as `/login` and `/dashboard`.
+
+---
+
 ## 5. MongoDB Atlas Cloud Database Setup Instructions
 
 To connect to cloud-hosted MongoDB Atlas:
